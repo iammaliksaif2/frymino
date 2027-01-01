@@ -32,3 +32,5 @@ footer{background:#2b2118;color:#f5e6d3;padding:40px 20px;text-align:center}foot
 .pin{padding:0;overflow:hidden;position:relative}
 .pin figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.72));padding:44px 20px 18px}
 .credit{font-family:Arial,sans-serif;font-size:12px;color:var(--muted)}
+
+.shop-card .body{gap:10px}.shop-btn{margin-top:auto;text-align:center;align-self:flex-start}.shop-card h3{font-size:22px}
