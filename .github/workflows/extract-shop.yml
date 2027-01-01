@@ -1,0 +1,29 @@
+name: Extract Frymino shop update
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-shop.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip overwriting, preserving folders
+        run: |
+          set -e
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -o frymino.zip -d /tmp/extract
+          src=/tmp/extract
+          if [ ! -f "$src/index.html" ]; then
+            inner=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ -n "$inner" ] && [ -f "$inner/index.html" ]; then src="$inner"; fi
+          fi
+          cp -a "$src"/. .
+          rm -f frymino.zip .github/workflows/extract-shop.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Frymino website (shop page)"
+          git push
