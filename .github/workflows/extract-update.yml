@@ -1,0 +1,38 @@
+name: Extract Frymino update
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-update.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract frymino.zip at repository root
+        run: |
+          set -e
+          rm -rf /tmp/frymino-extract
+          mkdir -p /tmp/frymino-extract
+          unzip -o frymino.zip -d /tmp/frymino-extract
+          rm -rf /tmp/frymino-extract/__MACOSX
+          src=/tmp/frymino-extract
+          if [ ! -f "$src/index.html" ]; then
+            dirs=$(find "$src" -mindepth 1 -maxdepth 1 -type d | wc -l)
+            files=$(find "$src" -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$dirs" -eq 1 ] && [ "$files" -eq 0 ]; then
+              src=$(find "$src" -mindepth 1 -maxdepth 1 -type d)
+            fi
+          fi
+          cp -a "$src"/. .
+          rm -f frymino.zip .github/workflows/extract-update.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Frymino website (logo fixed, translator removed)"
+          git push
