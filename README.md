@@ -124,3 +124,4 @@ text written originally for this site.
 - Share each recipe once on relevant social profiles; answer comments.
 - Earn backlinks honestly: guest posts on food blogs, recipe roundup outreach,
   and being listed in air-fryer/meal-prep resource pages. No paid link schemes.
+- air-fryer-cod-fillets.webp — Pexels licence (free to use), source: https://www.pexels.com/photo/38995738/
